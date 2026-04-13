@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>我的课程表</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <!-- 头部 -->
+        <header class="header">
+            <h1>📚 课程表</h1>
+            <div class="week-selector">
+                <button id="prevWeek" class="nav-btn">◀</button>
+                <span id="currentWeek">第 1 周</span>
+                <button id="nextWeek" class="nav-btn">▶</button>
+            </div>
+        </header>
+
+        <!-- 课表主体 -->
+        <div class="schedule-container">
+            <div class="schedule-grid">
+                <!-- 时间列 -->
+                <div class="time-column">
+                    <div class="time-header">时间</div>
+                    <div class="time-slot">1-2</div>
+                    <div class="time-slot">3-4</div>
+                    <div class="time-slot">5-6</div>
+                    <div class="time-slot">7-8</div>
+                    <div class="time-slot">9-10</div>
+                </div>
+
+                <!-- 周一到周日 -->
+                <div class="days-grid">
+                    <div class="day-header">周一</div>
+                    <div class="day-header">周二</div>
+                    <div class="day-header">周三</div>
+                    <div class="day-header">周四</div>
+                    <div class="day-header">周五</div>
+                    <div class="day-header">周六</div>
+                    <div class="day-header">周日</div>
+
+                    <!-- 课程格子（由 JS 动态生成） -->
+                    <div id="coursesGrid" class="courses-grid"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 课程详情弹窗 -->
+        <div id="courseModal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn">&times;</span>
+                <h2 id="modalCourseName"></h2>
+                <div class="course-detail">
+                    <p><strong>📍 地点：</strong><span id="modalLocation"></span></p>
+                    <p><strong>👨‍🏫 教师：</strong><span id="modalTeacher"></span></p>
+                    <p><strong>📅 节次：</strong><span id="modalTime"></span></p>
+                    <p><strong>📆 周次：</strong><span id="modalWeeks"></span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部导航 -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-page="schedule">
+                <span class="icon">📅</span>
+                <span>课表</span>
+            </button>
+            <button class="nav-item" data-page="settings">
+                <span class="icon">⚙️</span>
+                <span>设置</span>
+            </button>
+        </nav>
+
+        <!-- 设置页面 -->
+        <div id="settingsPage" class="page hidden">
+            <div class="settings-container">
+                <h2>⚙️ 设置</h2>
+                
+                <div class="setting-group">
+                    <h3>教务系统配置</h3>
+                    <div class="setting-item">
+                        <label>学校名称</label>
+                        <input type="text" id="schoolName" placeholder="例如：北京大学">
+                    </div>
+                    <div class="setting-item">
+                        <label>学号</label>
+                        <input type="text" id="studentId" placeholder="你的学号">
+                    </div>
+                    <div class="setting-item">
+                        <label>密码</label>
+                        <input type="password" id="password" placeholder="教务系统密码">
+                    </div>
+                    <button id="syncBtn" class="primary-btn">🔄 同步课表</button>
+                </div>
+
+                <div class="setting-group">
+                    <h3>数据管理</h3>
+                    <button id="importBtn" class="secondary-btn">📥 导入课表</button>
+                    <button id="exportBtn" class="secondary-btn">📤 导出课表</button>
+                    <button id="clearBtn" class="danger-btn">🗑️ 清空数据</button>
+                </div>
+
+                <div class="setting-group">
+                    <h3>关于</h3>
+                    <p class="info-text">版本：1.0.0</p>
+                    <p class="info-text">使用假数据演示模式</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
